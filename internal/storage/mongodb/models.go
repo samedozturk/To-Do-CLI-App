@@ -1,8 +1,9 @@
 package mongodb
 
 import (
-	"go.mongodb.org/mongo-driver/bson/primitive"
 	"time"
+
+	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
 type Task struct {
@@ -29,15 +30,4 @@ type UserAccount struct {
 	PasswordHash string             `bson:"password_hash" json:"passwordHash"`
 	Provider     string             `bson:"provider" json:"provider"`
 	ProviderID   string             `bson:"provider_id" json:"providerID"`
-}
-
-type Token struct {
-	Id        primitive.ObjectID `bson:"_id,omitempty" json:"id"`
-	UserId    primitive.ObjectID `bson:"user_id" json:"userId"`
-	Token     string             `bson:"token" json:"token"`
-	CreatedAt time.Time          `bson:"created_at" json:"createdAt"`
-	ExpireAt  time.Time          `bson:"expire_at" json:"expireAt"`
-	IsActive  bool               `bson:"is_active" json:"isActive"`
-	UserAgent string             `bson:"user_agent,omitempty" json:"userAgent,omitempty"`
-	IPAddress string             `bson:"ip_address,omitempty" json:"ipAddress,omitempty"`
 }
